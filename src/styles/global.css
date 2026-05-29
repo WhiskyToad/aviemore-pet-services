@@ -3,3 +3,89 @@
 @tailwind components;
 
 @tailwind utilities;
+
+@layer utilities {
+  .motion-soft-reveal {
+    animation: soft-reveal 700ms ease-out both;
+  }
+
+  .motion-soft-reveal-delay-1 {
+    animation: soft-reveal 700ms ease-out 120ms both;
+  }
+
+  .motion-soft-reveal-delay-2 {
+    animation: soft-reveal 700ms ease-out 220ms both;
+  }
+
+  .motion-soft-reveal-delay-3 {
+    animation: soft-reveal 700ms ease-out 320ms both;
+  }
+
+  .motion-hover-lift {
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .motion-hover-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .review-carousel-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 7%,
+      black 93%,
+      transparent
+    );
+  }
+
+  .review-scroll-track {
+    animation: review-scroll 42s linear infinite;
+  }
+
+  .review-scroll-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes soft-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes review-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .review-scroll-track {
+    animation: none !important;
+    overflow-x: auto;
+  }
+}
