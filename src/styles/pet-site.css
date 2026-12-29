@@ -553,8 +553,19 @@ body {
 
 .pet-contact-area {
   margin-top: var(--space-pet-sm);
+}
+
+.pet-contact-area,
+.pet-contact-alternative {
   color: var(--color-pet-muted);
   font-size: 0.9375rem;
+}
+
+.pet-contact-alternative a {
+  color: var(--color-pet-forest);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
 }
 
 .pet-form {

@@ -1,6 +1,8 @@
 import type { FormEvent } from 'react';
 import { useId, useState } from 'react';
 
+import { AppConfig } from '../utils/AppConfig';
+
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 const ContactForm = ({ showHeading = true }: { showHeading?: boolean }) => {
@@ -94,6 +96,13 @@ const ContactForm = ({ showHeading = true }: { showHeading?: boolean }) => {
       {status === 'error' && (
         <p role="alert">We couldn’t send your message. Please try again.</p>
       )}
+      <p className="pet-contact-alternative">
+        Text or call Katy on{' '}
+        <a href={`tel:${AppConfig.contactPhone.number}`}>
+          {AppConfig.contactPhone.label}
+        </a>
+        .
+      </p>
     </form>
   );
 };
