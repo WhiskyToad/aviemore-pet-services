@@ -555,22 +555,52 @@ body {
   margin-top: var(--space-pet-sm);
 }
 
-.pet-contact-area,
-.pet-contact-alternative {
+.pet-contact-area {
   color: var(--color-pet-muted);
   font-size: 0.9375rem;
 }
 
+.pet-form,
+.pet-form-fields,
+.pet-form-actions {
+  display: grid;
+  gap: var(--space-pet-sm);
+}
+
+.pet-form .pet-form-send {
+  width: 100%;
+  min-height: 3rem;
+  background-color: var(--color-pet-forest);
+  color: var(--color-pet-paper);
+}
+
+.pet-form .pet-form-send:hover,
+.pet-form .pet-form-send:active {
+  background-color: var(--color-pet-ink);
+}
+
+.pet-contact-alternative {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-pet-xs);
+  padding-inline: var(--space-pet-sm);
+  border-radius: 0.375rem;
+  background-color: var(--color-pet-sage);
+  color: var(--color-pet-muted);
+  font-size: 0.875rem;
+}
+
 .pet-contact-alternative a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   color: var(--color-pet-forest);
+  font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   white-space: nowrap;
-}
-
-.pet-form {
-  display: grid;
-  gap: var(--space-pet-sm);
 }
 
 .pet-form h2 {
@@ -749,10 +779,27 @@ body:has(.pet-contact-dialog[open]) {
   padding: clamp(var(--space-pet-sm), 5vw, var(--space-pet-lg));
   border: 1px solid var(--color-pet-rule);
   border-radius: 0.75rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   background: var(--color-pet-paper);
   color: var(--color-pet-ink);
+}
+
+.pet-contact-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.pet-contact-dialog .pet-form {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.pet-contact-dialog .pet-form-fields {
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-pet-xs);
 }
 
 .pet-contact-dialog::backdrop {
