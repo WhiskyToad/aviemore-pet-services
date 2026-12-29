@@ -1,5 +1,8 @@
 :root {
   --ease-pet-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-pet-chase-ball: oklch(71% 0.14 85);
+  --color-pet-chase-ball-edge: oklch(49% 0.1 78);
+  --color-pet-chase-scree: oklch(51% 0.025 85 / 44%);
   --color-pet-sage: oklch(92% 0.034 125);
   --color-pet-input: oklch(99% 0.005 86);
   --color-pet-form-border: oklch(58% 0.027 115);

@@ -839,3 +839,124 @@ body:has(.pet-contact-dialog[open]) {
 .pet-boarding-closing .pet-action {
   margin-top: var(--space-pet-sm);
 }
+
+.pet-ball-chase {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-block: 1px solid var(--color-pet-rule);
+  background: var(--color-pet-paper);
+}
+
+.pet-ball-chase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -5rem 0 -1rem;
+  background: url('/assets/images/lairig-ghru-backdrop.webp') center bottom /
+    100% 100% no-repeat;
+  opacity: 0.92;
+  transform: translateX(var(--chase-ridge-shift, 0px));
+  content: '';
+}
+
+.pet-chase-track {
+  --chase-runner-width: clamp(5.25rem, 19vw, 13rem);
+  --chase-ball-size: clamp(0.75rem, 2vw, 1.375rem);
+  --chase-ground: clamp(var(--space-pet-sm), 3vw, var(--space-pet-lg));
+  position: relative;
+  height: clamp(8.25rem, 19vw, 16rem);
+}
+
+.pet-chase-track::before {
+  position: absolute;
+  inset: auto -12rem calc(var(--chase-ground) - 0.25rem) -1rem;
+  height: 0.5rem;
+  background:
+    radial-gradient(
+        ellipse at 0.25rem 0.25rem,
+        var(--color-pet-chase-scree) 15%,
+        transparent 28%
+      )
+      0 0 / 1.6rem 0.5rem repeat-x,
+    radial-gradient(
+        ellipse at 0.5rem 0.125rem,
+        var(--color-pet-chase-scree) 8%,
+        transparent 18%
+      )
+      0.5rem 0 / 2.3rem 0.5rem repeat-x;
+  transform: translateX(var(--chase-scree-shift, 0px));
+  content: '';
+}
+
+.pet-chase-skye,
+.pet-chase-ball {
+  position: absolute;
+  bottom: var(--chase-ground);
+  left: 0;
+  pointer-events: none;
+}
+
+.pet-chase-skye {
+  width: var(--chase-runner-width);
+  aspect-ratio: 2 / 1;
+  background-image: url('/assets/images/skye-run-cycle.webp');
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: 0 0;
+}
+
+.pet-chase-skye[data-stride='1'] {
+  background-position: 100% 0;
+}
+
+.pet-chase-skye[data-stride='2'] {
+  background-position: 0 100%;
+}
+
+.pet-chase-skye[data-stride='3'] {
+  background-position: 100% 100%;
+}
+
+.pet-chase-ball {
+  width: var(--chase-ball-size);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-pet-chase-ball-edge);
+  border-radius: 50%;
+  background: var(--color-pet-chase-ball);
+  transform: translateX(calc(var(--chase-runner-width) + 8px));
+}
+
+.pet-chase-ball::before {
+  position: absolute;
+  inset: 1px 42% 1px 36%;
+  border-right: 1px solid var(--color-pet-paper);
+  border-radius: 50%;
+  transform: rotate(var(--chase-ball-roll, 0deg));
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-ball-chase::before,
+  .pet-chase-track::before {
+    transform: none;
+  }
+
+  .pet-chase-skye {
+    transform: none !important;
+  }
+
+  .pet-chase-skye,
+  .pet-chase-skye[data-stride] {
+    background-image: url('/assets/images/skye-running.webp');
+    background-size: contain;
+    background-position: center;
+  }
+
+  .pet-chase-ball {
+    transform: translateX(calc(var(--chase-runner-width) + 8px)) !important;
+  }
+
+  .pet-chase-ball::before {
+    transform: none;
+  }
+}

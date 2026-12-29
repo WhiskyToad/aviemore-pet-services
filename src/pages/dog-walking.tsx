@@ -1,7 +1,7 @@
 import { Base } from '../templates/Base';
 import { dogWalkingIntro, dogWalkingSections } from '../templates/petCareCopy';
-import { PetDecoration } from '../templates/PetCharacters';
 import { ServiceIntro } from '../templates/ServiceIntro';
+import { SkyeBallChase } from '../templates/SkyeBallChase';
 import { woodlandDogs } from '../utils/petPhotos';
 
 const DogWalkingPage = () => (
@@ -14,18 +14,16 @@ const DogWalkingPage = () => (
         <p key={paragraph}>{paragraph}</p>
       ))}
     </ServiceIntro>
-    <div className="pet-container pet-page-body pet-illustrated-story">
-      <div className="pet-prose">
-        {dogWalkingSections.map(({ title, paragraphs }) => (
-          <section key={title}>
-            <h2>{title}</h2>
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </section>
-        ))}
-      </div>
-      <PetDecoration pose="skye-walking" />
+    <SkyeBallChase />
+    <div className="pet-container pet-prose pet-page-body">
+      {dogWalkingSections.map(({ title, paragraphs }) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
     </div>
   </Base>
 );
