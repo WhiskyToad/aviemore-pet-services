@@ -1,14 +1,11 @@
-import { Background } from '../background/Background';
-import { CenteredFooter } from '../footer/CenteredFooter';
-import { Section } from '../layout/Section';
-import { Logo } from './Logo';
+import { FooterCopyright } from '../footer/FooterCopyright';
 
 const Footer = () => (
-  <Background color="bg-gray-100">
-    <Section>
-      <CenteredFooter logo={<Logo />} />
-    </Section>
-  </Background>
+  <footer className="pet-footer">
+    <div className="pet-container">
+      <FooterCopyright />
+    </div>
+  </footer>
 );
 
 export { Footer };

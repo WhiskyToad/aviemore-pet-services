@@ -64,9 +64,9 @@ const Meta = (props: IMetaProps) => {
           site_name: AppConfig.site_name,
           images: [
             {
-              url: `${router.basePath}/assets/images/social-banner.jpg`,
-              width: 1200,
-              height: 630,
+              url: `${router.basePath}/assets/images/banner.png`,
+              width: 851,
+              height: 315,
               alt: 'Aviemore Pet Services',
             },
           ],

@@ -1,27 +1,37 @@
+import { useRouter } from 'next/router';
+import type { ReactNode } from 'react';
+
 import { Meta } from '../layout/Meta';
 import { AppConfig } from '../utils/AppConfig';
-import { About } from './About';
-import { Banner } from './Banner';
-import { FacebookFeed } from './FacebookFeed';
 import { Footer } from './Footer';
-import { Hero } from './Hero';
-import { Reviews } from './Reviews';
-import { VerticalFeatures } from './VerticalFeatures';
+import { SiteHeader } from './Hero';
+import { QuickContact } from './QuickContact';
 
-const Base = () => (
-  <div className="bg-white text-gray-600 antialiased">
-    <Meta title={AppConfig.title} description={AppConfig.description} />
-    <Hero />
-    <Reviews />
-    <About />
-    <VerticalFeatures />
-    <FacebookFeed />
+type BaseProps = {
+  children: ReactNode;
+  title?: string;
+  description?: string;
+};
 
-    <div id="contact" className="bg-primary-100">
-      <Banner />
+const Base = ({
+  children,
+  title,
+  description = AppConfig.description,
+}: BaseProps) => {
+  const { pathname } = useRouter();
+
+  return (
+    <div className="pet-site">
+      <Meta
+        title={title ? `${title} | ${AppConfig.title}` : AppConfig.title}
+        description={description}
+      />
+      <SiteHeader />
+      <main>{children}</main>
+      <Footer />
+      {pathname !== '/contact' && <QuickContact />}
     </div>
-    <Footer />
-  </div>
-);
+  );
+};
 
 export { Base };
