@@ -60,7 +60,7 @@ const Hero = () => (
     <section className="pet-hero" aria-labelledby="welcome-title">
       <div className="pet-intro">
         <h1 id="welcome-title">{AppConfig.site_name}</h1>
-        <p>Dog walking and cat visits in the Cairngorms.</p>
+        <p>Dog walking, home dog boarding and cat visits in the Cairngorms.</p>
       </div>
       <PhotoFrame photo={woodlandDogs} shape="panorama" priority />
     </section>
